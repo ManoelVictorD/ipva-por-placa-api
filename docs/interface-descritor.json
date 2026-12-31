@@ -1,0 +1,11 @@
+{
+  "projeto": "ipva-por-placa-api",
+  "layout": "ficha",
+  "paleta": [
+    "#eef3ea",
+    "#1e7a4f",
+    "#b7791f"
+  ],
+  "tipografia": "'Trebuchet MS', sans-serif",
+  "tipo_modelo": "referencia do tipo"
+}

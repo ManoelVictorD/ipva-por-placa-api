@@ -1,0 +1,42 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "IPVA por placa API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/ipva": {
+      "get": {
+        "summary": "Vencimento e desconto por UF e final de placa",
+        "parameters": [
+          {
+            "name": "uf",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "final",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "valor",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Analise com fonte e vigencia"
+          }
+        }
+      }
+    }
+  }
+}

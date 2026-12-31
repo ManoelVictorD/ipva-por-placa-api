@@ -1,0 +1,9 @@
+{
+  "name": "IPVA por placa API",
+  "short_name": "IPVA por placa API",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#eef3ea",
+  "theme_color": "#1e7a4f",
+  "lang": "pt-BR"
+}

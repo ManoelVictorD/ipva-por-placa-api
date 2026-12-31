@@ -1,0 +1,9 @@
+{
+  "projeto": "ipva-por-placa-api",
+  "tipo": "APIs",
+  "dor": "IPVA 2027 vence em janeiro com calendario e desconto diferentes por estado e final de placa: SP de 11 a 22/01 com 3%, PR de 12 a 18/01 com 6%, GO em 15/01 com 8% (nota do painel, analise de mercado de 27/12/2026).",
+  "atualizado_em": "2026-12-31",
+  "valido_ate": "2027-01-30",
+  "recorte": "Fatos da nota do painel e da analise de mercado de 27/12/2026. O que a fonte nao publica e null ou nao publicado, nunca zero inventado.",
+  "linha_panel": 3976
+}

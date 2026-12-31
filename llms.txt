@@ -1,0 +1,4 @@
+# IPVA por placa API
+
+API local que devolve vencimento e desconto do IPVA 2027 por estado e final de placa, com fonte, vigência e null honesto onde a regra não foi publicada no recorte.
+Fonte e recorte em data/fonte.json. Licença MIT.
