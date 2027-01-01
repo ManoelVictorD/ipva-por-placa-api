@@ -1,0 +1,61 @@
+# ZAP DAST baseline contra a demonstracao publicada do IPVA por
+# placa (baseline A43). fail_action true: alerta real reprova o job;
+# .zap/rules.tsv ignora so headers que o GitHub Pages nao permite
+# definir, compensados por CSP via meta e ausencia de sessao.
+# O gate final falha somente em HIGH; MEDIUM e LOW ficam no relatorio.
+name: ZAP DAST baseline
+on:
+  push: {branches: [main]}
+  workflow_dispatch:
+  schedule: [{cron: "0 5 * * 1"}]
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+permissions: {contents: read}
+jobs:
+  zap:
+    name: "ZAP baseline ipva-por-placa-api"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {fetch-depth: 1, persist-credentials: false}
+      - name: ZAP baseline scan
+        uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
+        with:
+          target: "https://manoelvictord.github.io/ipva-por-placa-api/"
+          fail_action: true
+          rules_file_name: ".zap/rules.tsv"
+          allow_issue_writing: false
+          artifact_name: zap-baseline-report
+      - name: "Gate: falha somente em HIGH"
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          try:
+              with open("report_json.json", encoding="utf-8") as f:
+                  data = json.load(f)
+          except FileNotFoundError:
+              print("ERRO: report_json.json nao gerado; o scan ZAP nao completou.")
+              sys.exit(1)
+          high, med, low, info = [], [], [], []
+          for site in data.get("site", []):
+              for a in site.get("alerts", []):
+                  rc = str(a.get("riskcode", ""))
+                  name = a.get("alert", a.get("name", "?"))
+                  if rc == "3":
+                      high.append(name)
+                  elif rc == "2":
+                      med.append(name)
+                  elif rc == "1":
+                      low.append(name)
+                  else:
+                      info.append(name)
+          print(f"ZAP baseline: HIGH={len(high)} MEDIUM={len(med)} LOW={len(low)} INFO={len(info)}")
+          for n in sorted(set(high)):
+              print(f"  HIGH: {n}")
+          if high:
+              print("FALHA: findings HIGH no site publicado.")
+              sys.exit(1)
+          print("OK: 0 HIGH.")
+          PY

@@ -1,1 +1,18 @@
+# CODEOWNERS do ipva-por-placa-api (baseline A70).
+# Pastas de agente e de IDE sao codigo executavel disfarcado de
+# configuracao: qualquer mudanca nelas passa por revisao do dono,
+# igual a workflow, regra de negocio e documento de seguranca.
 * @ManoelVictorD
+/.github/workflows/ @ManoelVictorD
+/.github/CODEOWNERS @ManoelVictorD
+/.github/dependabot.yml @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
+/src/ @ManoelVictorD
+/scripts/ @ManoelVictorD
+/data/ @ManoelVictorD
+/SECURITY.md @ManoelVictorD
+/THREAT-MODEL.md @ManoelVictorD
+/INCIDENT-RESPONSE.md @ManoelVictorD

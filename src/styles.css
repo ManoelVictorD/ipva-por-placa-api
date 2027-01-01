@@ -1,18 +1,142 @@
-:root{--bg:#eef3ea;--surface:#ffffff;--ink:#17301f;--accent:#1e7a4f;--accent2:#b7791f;--radius:14px}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:'Trebuchet MS', sans-serif;line-height:1.55}
-a{color:var(--accent)} :focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
-header.hero{padding:2.2rem 1.2rem 1.4rem;border-bottom:6px solid var(--accent);background:repeating-linear-gradient(135deg,transparent 0 26px,rgba(127,127,127,.08) 26px 27px)}
-.hero h1{font-size:clamp(2rem,6vw,3.6rem);margin:.2rem 0;line-height:1.05} .selo{display:inline-block;background:var(--accent);color:var(--bg);padding:.2rem .7rem;border-radius:999px;font-weight:700}
-main{max-width:1180px;margin:0 auto;padding:1.2rem;display:grid;gap:1.2rem}
-body.layout-terminal main,body.layout-portaria main{max-width:860px}
-body.layout-quadro main{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.card{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:1.1rem;box-shadow:0 6px 0 rgba(0,0,0,.18)}
-label{display:block;font-weight:700;margin:.8rem 0 .3rem} input,select{width:100%;padding:.75rem;border:2px solid var(--accent);border-radius:8px;font-size:1rem;background:var(--surface);color:var(--ink)}
-button{background:var(--accent);color:var(--bg);border:0;border-radius:999px;padding:.8rem 1.4rem;font-size:1rem;font-weight:800;cursor:pointer;min-height:48px;margin:.4rem .4rem 0 0}
-button.sec{background:transparent;color:var(--accent);border:2px solid var(--accent)}
-.nível-ok{border-left:10px solid #2e7d32} .nível-atenção{border-left:10px solid #e0a458} .nível-risco{border-left:10px solid #b3261e}
-table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:.5rem;border-bottom:1px solid rgba(127,127,127,.35)}
-.barras{display:flex;align-items:end;gap:.5rem;height:140px;margin-top:1rem} .barra{flex:1;background:var(--accent2);min-height:4px;border-radius:6px 6px 0 0;position:relative} .barra span{position:absolute;top:-1.5rem;left:50%;transform:translateX(-50%);font-size:.8rem;font-weight:700}
-footer{padding:1.2rem;text-align:center;opacity:.85} .oculto{display:none}
-@média (max-width:640px){main{padding:.8rem} .hero h1{font-size:2rem}}
-@média (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root {
+  --bg: #eef3ea;
+  --surface: #ffffff;
+  --ink: #17301f;
+  --accent: #1e7a4f;
+  --accent2: #b7791f;
+  --radius: 14px;
+  --font: "Trebuchet MS", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.55;
+}
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; }
+.pular {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.8rem 1.2rem;
+  font-weight: 700;
+  z-index: 10;
+}
+.pular:focus { left: 0.8rem; top: 0.8rem; }
+header.hero {
+  padding: 2.2rem 1.2rem 1.4rem;
+  border-bottom: 6px solid var(--accent);
+  background: repeating-linear-gradient(135deg, transparent 0 26px, rgba(127, 127, 127, 0.08) 26px 27px);
+}
+.hero h1 { font-size: clamp(2rem, 6vw, 3.6rem); margin: 0.2rem 0; line-height: 1.05; }
+.selo {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.2rem;
+  display: grid;
+  gap: 1.2rem;
+}
+.card {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+}
+label { display: block; font-weight: 700; margin: 0.8rem 0 0.3rem; }
+input, select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  min-height: 48px;
+}
+button {
+  background: var(--accent);
+  color: var(--bg);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 48px;
+  margin: 0.4rem 0.4rem 0 0;
+}
+button.sec { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.nível-ok { border-left: 10px solid #2e7d32; }
+.nível-atenção { border-left: 10px solid #e0a458; }
+.nível-risco { border-left: 10px solid #b3261e; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid rgba(127, 127, 127, 0.35); }
+.barras { display: flex; align-items: end; gap: 0.5rem; height: 140px; margin-top: 1rem; }
+.barra {
+  flex: 1;
+  background: var(--accent2);
+  min-height: 4px;
+  border-radius: 6px 6px 0 0;
+  position: relative;
+}
+.barra span {
+  position: absolute;
+  top: -1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.erro {
+  border: 2px solid #b3261e;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  font-weight: 700;
+}
+footer { padding: 1.2rem; text-align: center; opacity: 0.85; }
+.oculto { display: none; }
+
+@media (max-width: 640px) {
+  main { padding: 0.8rem; }
+  .hero h1 { font-size: 2rem; }
+  button { width: 100%; margin-right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Cores forcadas (ESP-16): estado e foco nunca so por cor propria.
+   A paleta escolhida pela pessoa manda: borda em CanvasText, link
+   em LinkText, botao em ButtonFace/ButtonText, campo em
+   Field/FieldText e foco em Highlight. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  header.hero { border-bottom-color: CanvasText; background: Canvas; }
+  .card { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
+  .selo { background: Highlight; color: HighlightText; border: 1px solid CanvasText; }
+  a { color: LinkText; }
+  label, th, td, footer { color: CanvasText; }
+  input, select { background: Field; color: FieldText; border-color: CanvasText; }
+  button { background: ButtonFace; color: ButtonText; border: 2px solid ButtonText; }
+  button.sec { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  .barra { background: Highlight; border: 1px solid CanvasText; }
+  .barra span { color: CanvasText; }
+  .erro { border-color: CanvasText; color: CanvasText; }
+  .nível-ok, .nível-atenção, .nível-risco { border-left-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}

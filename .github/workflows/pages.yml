@@ -1,3 +1,6 @@
+# Deploy Pages do ipva-por-placa-api. O build monta dist/ com a
+# demonstracao e .well-known/security.txt; include-hidden-files e
+# obrigatorio para a pasta oculta nao sumir do artefato publicado.
 name: Deploy Pages
 on: {push: {branches: [main]}, workflow_dispatch: {}}
 permissions: {contents: read}
@@ -14,7 +17,7 @@ jobs:
       - run: npm run build
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with: {path: dist}
+        with: {path: dist, include-hidden-files: true}
   deploy:
     permissions: {pages: write, id-token: write}
     environment: {name: github-pages, url: "${{ steps.deployment.outputs.page_url }}"}

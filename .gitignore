@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+reports/
+.stryker-tmp/
+test-results/
+sbom.cdx.json
+report_*.json
+report_*.html
+zap.yaml
+.DS_Store
+*.log
+.env
+!.env.example

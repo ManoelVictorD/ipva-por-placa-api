@@ -1,0 +1,24 @@
+# Mutacao Stryker agendada do nucleo do IPVA (src/core.js): lenta,
+# roda semanal e manual com break no score medido (ratchet em
+# stryker.conf.json). Mutante sobrevivente vira teste novo.
+name: Elevacao mutacao
+on:
+  schedule: [{cron: "23 5 * * 2"}]
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency:
+  group: "elevacao-${{ github.ref }}"
+  cancel-in-progress: false
+jobs:
+  mutacao:
+    name: Mutacao Stryker com break
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 24.24.0, cache: npm}
+      - run: npm ci --ignore-scripts
+      - name: Stryker sobre src/core.js
+        run: npx stryker run

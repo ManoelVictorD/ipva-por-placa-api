@@ -1,5 +1,28 @@
+# Dependabot do ipva-por-placa-api: npm (devDependencies de QA em
+# package.json) e github-actions (Actions pinadas por SHA).
+# Cooldown: espera dias antes de propor versao recem-publicada, janela
+# para pacote malicioso ser detectado e removido antes do PR.
 version: 2
 updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 3
   - package-ecosystem: github-actions
     directory: /
-    schedule: {interval: weekly}
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 3

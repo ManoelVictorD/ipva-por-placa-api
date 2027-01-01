@@ -1,0 +1,5 @@
+Contact: https://github.com/ManoelVictorD/ipva-por-placa-api/security/advisories/new
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Policy: https://github.com/ManoelVictorD/ipva-por-placa-api/blob/main/SECURITY.md
+Canonical: https://manoelvictord.github.io/ipva-por-placa-api/.well-known/security.txt

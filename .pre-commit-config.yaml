@@ -1,0 +1,9 @@
+# A45: pre-commit barra segredo antes do commit, nao so no CI.
+# Uso local: pip install pre-commit && pre-commit install
+# O hook roda o Gitleaks sobre o que esta staged a cada commit; o
+# workflow pre-commit.yml prova no CI que a configuracao roda.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks

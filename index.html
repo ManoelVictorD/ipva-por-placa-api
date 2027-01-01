@@ -1,12 +1,15 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IPVA por placa API - API local que devolve vencimento e desconto do IPVA 2027 por estado e final de p</title><meta name="description" content="API local que devolve vencimento e desconto do IPVA 2027 por estado e final de placa, com fonte, vigência e null honesto onde a regra não foi publicada no recorte.">
+<title>IPVA por placa API: vencimento e desconto do IPVA 2027</title><meta name="description" content="API local que devolve vencimento e desconto do IPVA 2027 por estado e final de placa, com fonte, vigência e null honesto onde a regra não foi publicada no recorte.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="src/styles.css"><link rel="manifest" href="manifest.webmanifest"></head>
 <body class="layout-ficha">
-<header class="hero"><span class="selo">APIs - lote 29/12/2026</span><h1>IPVA por placa API</h1><p>API local que devolve vencimento e desconto do IPVA 2027 por estado e final de placa, com fonte, vigência e null honesto onde a regra não foi publicada no recorte.</p></header>
-<main><section class="card"><h2>Use agora</h2><p id="estado" role="status">Preencha e análise. Tudo roda no seu aparelho, sem enviar dado para servidor.</p>
+<a class="pular" href="#conteudo">Pular para a consulta</a>
+<header class="hero"><span class="selo">APIs, lote 29/12/2026</span><h1>IPVA por placa API</h1><p>API local que devolve vencimento e desconto do IPVA 2027 por estado e final de placa, com fonte, vigência e null honesto onde a regra não foi publicada no recorte.</p></header>
+<main id="conteudo"><section class="card"><h2>Use agora</h2><p id="estado" role="status">Preencha e analise. Tudo roda no seu aparelho, sem enviar dado para servidor.</p>
+<p id="erro" class="erro oculto" role="alert"></p>
 <form id="form"></form><button id="exportar" class="sec" type="button">Exportar resultado em JSON</button><button id="limpar" class="sec" type="button">Apagar histórico local</button></section>
-<section id="resultado" class="card"><h2>Resultado</h2><p>A análise aparece aqui, com explicação em linguagem simples e próximos passos.</p></section>
-<section class="card"><h2>Por que existe</h2><p>IPVA 2027 vence em janeiro com calendário e desconto diferentes por estado e final de placa: SP de 11 a 22/01 com 3%, PR de 12 a 18/01 com 6%, GO em 15/01 com 8% (nota do painel, análise de mercado de 27/12/2026).</p><p>Fonte e data declaradas em <a href="data/fonte.json">data/fonte.json</a>. Recorte honesto: o que a fonte não pública aparece como não publicado ou null, nunca como zero inventado. Ferramenta educativa, não substitui orientação profissional da área.</p></section>
-</main><footer>ipva-por-placa-api - código aberto MIT - feito no Brasil</footer><script type="module" src="src/app.js"></script></body></html>
+<section id="resultado" class="card" aria-live="polite"><h2>Resultado</h2><p>Nenhum resultado ainda. Escolha o estado, o final da placa e o valor, depois toque em Analisar agora: o vencimento, o desconto e os próximos passos aparecem aqui.</p></section>
+<section class="card"><h2>Por que existe</h2><p>IPVA 2027 vence em janeiro com calendário e desconto diferentes por estado e final de placa: SP de 11 a 22/01 com 3%, PR de 12 a 18/01 com 6%, GO em 15/01 com 8% (nota do painel, análise de mercado de 27/12/2026).</p><p>Fonte e data declaradas em <a href="data/fonte.json">data/fonte.json</a>. Recorte honesto: o que a fonte não publica aparece como não publicado ou null, nunca como zero inventado. Ferramenta educativa, não substitui orientação profissional da área.</p></section>
+</main><footer>ipva-por-placa-api, código aberto MIT, feito no Brasil</footer><script type="module" src="src/app.js"></script></body></html>

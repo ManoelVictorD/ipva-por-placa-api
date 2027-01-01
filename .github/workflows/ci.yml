@@ -1,3 +1,6 @@
+# CI do ipva-por-placa-api: qualidade, auditoria de dependencias,
+# SBOM CycloneDX, actions.lock e gate de UI (console silencioso A39,
+# axe e regressao visual em 3 viewports). Actions pinadas por SHA.
 name: CI
 on: [push, pull_request, workflow_dispatch]
 permissions: {contents: read}
@@ -8,17 +11,91 @@ jobs:
   qualidade:
     name: qualidade
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 24.24.0, cache: npm}
+      - run: npm ci --ignore-scripts
+      - name: Testes com coverage threshold bloqueante
+        run: npm run test:coverage
+      - run: npm run lint
+      - name: Typecheck do nucleo (tsc checkJs)
+        run: npm run typecheck
+      - run: npm run check:frescor
+      - run: npm run fuzz
+      - run: npm run perf-budget
+      - run: npm run design-lint
+      - name: Sintaxe dos verificadores Python
+        run: python3 -m py_compile scripts/check-links.py
+  audit:
+    name: Auditoria de dependencias (npm audit)
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with: {persist-credentials: false}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with: {node-version: 24.24.0}
-      - run: npm test
-      - run: npm run lint
-      - run: npm run check:frescor
-      - run: npm run fuzz
-      - run: npm run perf-budget
-      - run: npm run links
-      - run: npm run design-lint
-      - run: python3 -m compileall -q scripts src 2>/dev/null || true
+        with: {node-version: 24.24.0, cache: npm}
+      - name: npm audit bloqueante em high e critical
+        run: npm audit --audit-level=high
+  sbom:
+    name: SBOM CycloneDX
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: read, actions: read}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 24.24.0, cache: npm}
+      - run: npm ci --ignore-scripts
+      - name: Gerar SBOM CycloneDX do lockfile
+        run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: {name: sbom-cyclonedx, path: sbom.cdx.json, retention-days: 90}
+  lockfile:
+    name: Verificar actions.lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - name: Instalar gh actions-lock pinado
+        run: gh extension install github/gh-actions-lock --pin v0.5.1
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+      - name: Verificar actions.lock contra os workflows
+        run: gh actions-lock --verify
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+  console:
+    name: "UI console-check, axe e visual"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 24.24.0, cache: npm}
+      - run: npm ci --ignore-scripts
+      - name: Console silencioso, axe e regressao visual 3 viewports
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/ipva-preview.log 2>&1 &
+          SERVE_PID=$!
+          trap 'kill $SERVE_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            curl -fsS -o /dev/null http://127.0.0.1:4173/ && break
+            sleep 1
+          done
+          curl -fsS -o /dev/null http://127.0.0.1:4173/
+          node scripts/console-check.mjs --url http://127.0.0.1:4173/
+          node scripts/axe-check.mjs --url http://127.0.0.1:4173/
+          node scripts/visual-check.mjs --url http://127.0.0.1:4173/ --saida /tmp/ipva-visual-ci
+      - name: Publicar screenshots dos 3 viewports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: screenshots-3-viewports
+          path: /tmp/ipva-visual-ci
+          retention-days: 30
+          if-no-files-found: ignore

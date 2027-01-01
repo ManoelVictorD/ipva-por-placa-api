@@ -1,0 +1,36 @@
+# Uptime da demonstracao do IPVA por placa no GitHub Pages
+# (baseline A28, gratuito): GET horario na pagina e no security.txt;
+# falha abre uma issue de alerta, sem duplicar. Sem uses, nenhuma
+# Action de terceiros para pinar; a entrada vazia no actions.lock
+# registra o workflow no grafo travado.
+name: Monitoramento uptime
+on:
+  schedule: [{cron: "0 * * * *"}]
+  workflow_dispatch:
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+permissions: {contents: read, issues: write}
+jobs:
+  uptime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Pagina e security.txt respondem 200
+        run: |
+          for url in "https://manoelvictord.github.io/ipva-por-placa-api/" "https://manoelvictord.github.io/ipva-por-placa-api/.well-known/security.txt"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "$url")
+            echo "$url HTTP $code"
+            test "$code" = "200"
+          done
+      - name: Abrir issue de alerta se ainda nao houver uma aberta
+        if: failure()
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          titulo="Monitoramento: IPVA por placa API fora do ar"
+          abertas=$(gh issue list --repo "${{ github.repository }}" --search "$titulo in:title state:open" --json number --jq 'length')
+          if [ "$abertas" = "0" ]; then
+            gh issue create --repo "${{ github.repository }}" --title "$titulo" --body "O monitoramento horario falhou em $(date -u +%Y-%m-%dT%H:%M:%SZ). Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Checar o deploy do GitHub Pages e o security.txt. Fechar a issue quando o site voltar."
+          else
+            echo "Ja existe issue aberta de alerta: sem duplicar."
+          fi
