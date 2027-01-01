@@ -140,3 +140,9 @@ footer { padding: 1.2rem; text-align: center; opacity: 0.85; }
   .nível-ok, .nível-atenção, .nível-risco { border-left-color: Highlight; }
   :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
 }
+
+/* CLS (auditoria especializada 2027-01-01): o formulario e montado
+   pelo JS a partir de CONFIG.campos; reserva a altura final medida
+   (313px em todas as larguras) para os botoes e cards abaixo nao
+   deslocarem na primeira pintura (era 0,1577 em tablet-768). */
+#form{min-height:19.6rem}
